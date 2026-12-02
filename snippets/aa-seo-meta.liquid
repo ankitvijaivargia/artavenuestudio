@@ -61,7 +61,7 @@
       "@type": "Organization",
       "@id": {{ aa_org_id | json }},
       "name": {{ shop.name | json }},
-      "alternateName": "Art Avenue Design House",
+      "alternateName": ["Art Avenue Design House", "Art Avenue Luxury"],
       "url": {{ aa_site | json }},
       {%- if shop.brand.logo %}
       "logo": {{ shop.brand.logo | image_url: width: 600 | prepend: 'https:' | json }},
@@ -70,6 +70,7 @@
       "founder": { "@type": "Person", "name": "Ankit Vijaivargia" },
       "address": {
         "@type": "PostalAddress",
+        "streetAddress": "123 A/B Gayatri Nagar, Miyanbazaz Street, Tonk Road, Sanganer",
         "addressLocality": "Jaipur",
         "addressRegion": "Rajasthan",
         "postalCode": "302029",
@@ -162,6 +163,17 @@
       "name": {{ page.title | json }},
       "isPartOf": { "@id": {{ aa_web_id | json }} },
       "about": { "@id": {{ aa_site | append: '/#showroom' | json }} }
+    }
+    ,
+    {
+      "@type": "FAQPage",
+      "@id": {{ canonical_url | append: '#faq' | json }},
+      "mainEntity": [
+        { "@type": "Question", "name": "How long does a made-to-order piece take?", "acceptedAnswer": { "@type": "Answer", "text": "Most pieces take 6 to 8 weeks; smaller pieces sooner. Rugs in 4 x 6 ft are in stock and ready to ship." } },
+        { "@type": "Question", "name": "Do you deliver across India?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Delivery is free to serviceable pin codes; remote locations are quoted at delivery. Transit is usually 5 to 7 working days after dispatch." } },
+        { "@type": "Question", "name": "Can I return a piece?", "acceptedAnswer": { "@type": "Answer", "text": "Pieces are made to order, so we do not accept returns or offer refunds. Defective pieces are repaired or replaced." } },
+        { "@type": "Question", "name": "Can I see pieces before buying?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Our showroom on MG Road, Ghitorni, New Delhi is open every day, 11 am to 8 pm." } }
+      ]
     }
     {%- endif %}
   ]
