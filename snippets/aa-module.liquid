@@ -1,5 +1,6 @@
 {%- comment -%} Module dispatcher. params: key, product, fulfillment. Add a module = add a when-branch. {%- endcomment -%}
 {%- assign p = product -%}
+{%- assign is_cushion = false -%}{%- if p.type == 'Cushion' or p.tags contains 'cushions' -%}{%- assign is_cushion = true -%}{%- endif -%}
 {%- capture consult_href -%}{% render 'aa-lead-url', type:'consultation', product: p %}{%- endcapture -%}
 {%- capture custom_href -%}{% render 'aa-lead-url', type:'custom', product: p %}{%- endcapture -%}
 
@@ -10,10 +11,22 @@
   {% render 'aa-figure', tone:'clay', ratio:'4/5', label:'Made by hand' %}
   <div>
     <span class="aa-eyebrow aa-eyebrow--rule">Why You'll Love It</span>
+{%- if is_cushion -%}
+    <h2 class="aa-h1" style="margin-top:16px">Made by hand, to be lived with.</h2>
+{%- else -%}
     <h2 class="aa-h1" style="margin-top:16px">A piece made to be lived with.</h2>
+{%- endif -%}
+{%- if is_cushion -%}
+    <p style="font-size:var(--text-body);line-height:1.72;color:var(--text-secondary);margin-top:16px;max-width:58ch">Every cover starts as plain cloth and the hands of the printers, embroiderers and weavers who finish it &mdash; made slowly, in small batches.</p>
+{%- else -%}
     <p style="font-size:var(--text-body);line-height:1.72;color:var(--text-secondary);margin-top:16px;max-width:58ch">Every Art Avenue piece begins as raw material and the hands of the people who shape it — made slowly, to be kept.</p>
+{%- endif -%}
     <ul style="list-style:none;margin:28px 0 0;padding:0">
+{%- if is_cushion -%}
+      {%- assign pts = "Printed, stitched and woven by hand|Block-printed, embroidered or loom-woven by artisans — never mass-produced.~Natural fibres|Cotton, jute and wool, chosen to soften and settle with use.~Made to your size|Every cover is cut and stitched after you order it.~Naturally one of a kind|Colour, print and stitch vary gently from cover to cover." | split: "~" -%}
+{%- else -%}
       {%- assign pts = "Handcrafted by skilled artisans|Carved, joined and finished by hand — never mass-produced.~Built from carefully selected materials|Natural hardwoods and textiles, chosen to last decades.~Designed to age beautifully|Oil-rubbed finishes gain character with the years.~Naturally one of a kind|Grain, tone and hand-finish vary gently from piece to piece." | split: "~" -%}
+{%- endif -%}
       {%- for pt in pts -%}{%- assign parts = pt | split: "|" -%}
         <li style="display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:baseline;padding:16px 0;border-top:1px solid var(--border-hairline)"><span class="serif" style="font-style:italic;font-size:16px;color:var(--text-accent);width:26px">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span><div><div class="serif" style="font-size:20px;font-weight:500">{{ parts[0] }}</div><div style="font-size:14.5px;line-height:1.6;color:var(--text-secondary);margin-top:4px">{{ parts[1] }}</div></div></li>
       {%- endfor -%}
@@ -25,12 +38,24 @@
 <section class="aa-section aa-dark"><div class="aa-wrap aa-modwrap" style="display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,6vw,96px);align-items:center">
   <div>
     <span class="aa-eyebrow aa-eyebrow--on-dark">Made For Your Space</span>
+{%- if is_cushion -%}
+    <h2 class="aa-display-2" style="color:var(--text-on-dark);margin-top:18px">Any cushion can be <em class="accent">made to suit.</em></h2>
+{%- else -%}
     <h2 class="aa-display-2" style="color:var(--text-on-dark);margin-top:18px">Most pieces can be <em class="accent">made to suit.</em></h2>
+{%- endif -%}
+{%- if is_cushion -%}
+    <p class="aa-lead" style="color:var(--text-on-dark-muted);margin-top:18px;max-width:46ch">Need a size that isn&rsquo;t listed, or a set that works with your sofa? Tell us about your room and a design consultant will put it together with you &mdash; well before you order.</p>
+{%- else -%}
     <p class="aa-lead" style="color:var(--text-on-dark-muted);margin-top:18px;max-width:46ch">Available in additional sizes, finishes and materials depending on the piece. Tell us about your room and a design consultant will shape it with you — well before you order.</p>
+{%- endif -%}
     <div style="margin-top:28px"><a class="btn btn--primary" href="{{ custom_href | strip }}" target="_blank" rel="noopener"><i class="ph ph-chat-teardrop-dots"></i> Speak with a Design Consultant</a></div>
   </div>
   <ul style="list-style:none;margin:0;padding:0;border-top:1px solid var(--border-on-dark)">
+{%- if is_cushion -%}
+    {%- assign opts = "Custom sizes, square or lumbar~Matching sets for sofas, beds &amp; window seats~Inserts sized and filled to order~Trade &amp; project orders welcomed" | split: "~" -%}
+{%- else -%}
     {%- assign opts = "Custom dimensions to suit your room~Bespoke finishes &amp; material tones~Your own upholstery (COM) welcomed~Configurations for living, dining &amp; bedroom" | split: "~" -%}
+{%- endif -%}
     {%- for o in opts -%}<li style="display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--border-on-dark);font-size:15.5px;color:var(--text-on-dark)"><i class="ph ph-plus" style="color:var(--accent-soft)"></i>{{ o }}</li>{%- endfor -%}
   </ul>
 </div></section>
